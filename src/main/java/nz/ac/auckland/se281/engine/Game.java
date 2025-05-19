@@ -3,6 +3,7 @@ package nz.ac.auckland.se281.engine;
 import nz.ac.auckland.se281.Main.Difficulty;
 import nz.ac.auckland.se281.cli.MessageCli;
 import nz.ac.auckland.se281.cli.Utils;
+import nz.ac.auckland.se281.model.Colour;
 
 public class Game {
   int numRounds;
@@ -15,7 +16,8 @@ public class Game {
 
   public void newGame(Difficulty difficulty, int numRounds, String[] options) {
     this.numRounds = numRounds;
-    MessageCli.WELCOME_PLAYER.printMessage(options);
+    name = options[0];
+    MessageCli.WELCOME_PLAYER.printMessage(name);
     counter = 1;
   }
 
@@ -25,6 +27,15 @@ public class Game {
     counter++;
     MessageCli.ASK_HUMAN_INPUT.printMessage();
     String input = Utils.scanner.nextLine();
+    String[] colourArray = input.split(" ");
+    Colour colour1 = Colour.fromInput(colourArray[0]);
+    Colour colour2 = Colour.fromInput(colourArray[1]);
+
+    if (colour1 == null || colour2 == null) {
+      MessageCli.INVALID_HUMAN_INPUT.printMessage();
+    } else {
+      MessageCli.PRINT_INFO_MOVE.printMessage(name, colour1, colour2);
+    }
   }
 
   public void showStats() {}
