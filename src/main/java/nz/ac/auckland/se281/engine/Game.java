@@ -10,6 +10,7 @@ public class Game {
   Difficulty difficulty;
   String name;
   int counter;
+  String[] colourArray;
   public static String AI_NAME = "HAL-9000";
 
   public Game() {}
@@ -22,19 +23,30 @@ public class Game {
   }
 
   public void play() {
-
     MessageCli.START_ROUND.printMessage(String.valueOf(counter), String.valueOf(numRounds));
-    counter++;
     MessageCli.ASK_HUMAN_INPUT.printMessage();
-    String input = Utils.scanner.nextLine();
-    String[] colourArray = input.split(" ");
-    Colour colour1 = Colour.fromInput(colourArray[0]);
-    Colour colour2 = Colour.fromInput(colourArray[1]);
 
-    if (colour1 == null || colour2 == null) {
-      MessageCli.INVALID_HUMAN_INPUT.printMessage();
-    } else {
+    while (true) {
+      colourArray = new String[0];
+      String input = Utils.scanner.nextLine().trim();
+      colourArray = input.split("\\s+");
+
+      if (colourArray.length != 2) {
+        MessageCli.INVALID_HUMAN_INPUT.printMessage();
+        continue;
+      }
+
+      Colour colour1 = Colour.fromInput(colourArray[0]);
+      Colour colour2 = Colour.fromInput(colourArray[1]);
+
+      if (colour1 == null || colour2 == null) {
+        MessageCli.INVALID_HUMAN_INPUT.printMessage();
+        continue;
+      }
+
       MessageCli.PRINT_INFO_MOVE.printMessage(name, colour1, colour2);
+      counter++;
+      break;
     }
   }
 
