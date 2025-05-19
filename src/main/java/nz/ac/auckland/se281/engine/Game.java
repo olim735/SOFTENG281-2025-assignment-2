@@ -25,7 +25,10 @@ public class Game {
   public void play() {
     MessageCli.START_ROUND.printMessage(String.valueOf(counter), String.valueOf(numRounds));
     MessageCli.ASK_HUMAN_INPUT.printMessage();
-
+    if (counter % 3 == 0) {
+      Colour powerColour = Colour.getRandomColourForPowerColour();
+      MessageCli.PRINT_POWER_COLOUR.printMessage(powerColour.toString());
+    }
     while (true) {
       colourArray = new String[0];
       String input = Utils.scanner.nextLine().trim();
