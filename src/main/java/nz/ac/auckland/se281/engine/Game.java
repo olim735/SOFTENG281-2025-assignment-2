@@ -12,10 +12,13 @@ public class Game {
   int counter;
   String[] colourArray;
   public static String AI_NAME = "HAL-9000";
+  private AIDifficulty AI;
+  public Colour playerChose, playerGuess;
 
   public Game() {}
 
   public void newGame(Difficulty difficulty, int numRounds, String[] options) {
+    AI = ChooseDifficulty.createAI(difficulty); // This
     this.numRounds = numRounds;
     name = options[0];
     MessageCli.WELCOME_PLAYER.printMessage(name);
@@ -39,17 +42,33 @@ public class Game {
         continue;
       }
 
-      Colour colour1 = Colour.fromInput(colourArray[0]);
-      Colour colour2 = Colour.fromInput(colourArray[1]);
+      playerChose = Colour.fromInput(colourArray[0]);
+      playerGuess = Colour.fromInput(colourArray[1]);
 
-      if (colour1 == null || colour2 == null) {
+      if (playerChose == null || playerGuess == null) {
         MessageCli.INVALID_HUMAN_INPUT.printMessage();
         continue;
       }
 
-      MessageCli.PRINT_INFO_MOVE.printMessage(name, colour1, colour2);
+      MessageCli.PRINT_INFO_MOVE.printMessage(name, playerChose, playerGuess);
       counter++;
       break;
+    }
+    AI.playResponse();
+    System.out.println(AI.AIChosen());
+
+    if (playerGuess.equals(AI.AIChosen())) {
+      MessageCli.PRINT_OUTCOME_ROUND.printMessage(name, "1");
+    } else {
+      MessageCli.PRINT_OUTCOME_ROUND.printMessage(name, "0");
+    }
+
+    //////////////////////
+
+    if (playerChose.equals(AI.AIGuess())) {
+      MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, "1");
+    } else {
+      MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, "0");
     }
   }
 
