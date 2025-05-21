@@ -14,6 +14,8 @@ public class Game {
   public static String AI_NAME = "HAL-9000";
   private AIDifficulty AI;
   public Colour playerChose, playerGuess;
+  int pointsEarnable = 1;
+  Colour powerColour = Colour.BLUE;
 
   public Game() {}
 
@@ -29,7 +31,7 @@ public class Game {
     MessageCli.START_ROUND.printMessage(String.valueOf(counter), String.valueOf(numRounds));
     MessageCli.ASK_HUMAN_INPUT.printMessage();
     if (counter % 3 == 0) {
-      Colour powerColour = Colour.getRandomColourForPowerColour();
+      powerColour = Colour.getRandomColourForPowerColour();
       MessageCli.PRINT_POWER_COLOUR.printMessage(powerColour.toString());
     }
     while (true) {
@@ -51,14 +53,18 @@ public class Game {
       }
 
       MessageCli.PRINT_INFO_MOVE.printMessage(name, playerChose, playerGuess);
-      counter++;
       break;
     }
     AI.playResponse();
-    System.out.println(AI.AIChosen());
 
     if (playerGuess.equals(AI.AIChosen())) {
-      MessageCli.PRINT_OUTCOME_ROUND.printMessage(name, "1");
+      pointsEarnable = 1;
+      System.out.println(counter);
+      if ((counter % 3) == 0 & (powerColour.equals(AI.AIGuess()))) {
+        pointsEarnable = 3;
+      }
+      System.out.println(pointsEarnable);
+      MessageCli.PRINT_OUTCOME_ROUND.printMessage(name, pointsEarnable);
     } else {
       MessageCli.PRINT_OUTCOME_ROUND.printMessage(name, "0");
     }
@@ -66,10 +72,15 @@ public class Game {
     //////////////////////
 
     if (playerChose.equals(AI.AIGuess())) {
-      MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, "1");
+      pointsEarnable = 1;
+      if ((counter % 3) == 0 & (powerColour.equals(AI.AIGuess()))) {
+        pointsEarnable = 3;
+      }
+      MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, pointsEarnable);
     } else {
       MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, "0");
     }
+    counter++;
   }
 
   public void showStats() {}
