@@ -55,15 +55,13 @@ public class Game {
       MessageCli.PRINT_INFO_MOVE.printMessage(name, playerChose, playerGuess);
       break;
     }
-    AI.playResponse();
+    AI.playResponse(playerChose);
 
     if (playerGuess.equals(AI.AIChosen())) {
       pointsEarnable = 1;
-      System.out.println(counter);
-      if ((counter % 3) == 0 & (powerColour.equals(AI.AIGuess()))) {
+      if (counter % 3 == 0 & (powerColour.equals(playerGuess))) {
         pointsEarnable = 3;
       }
-      System.out.println(pointsEarnable);
       MessageCli.PRINT_OUTCOME_ROUND.printMessage(name, pointsEarnable);
     } else {
       MessageCli.PRINT_OUTCOME_ROUND.printMessage(name, "0");
@@ -73,7 +71,7 @@ public class Game {
 
     if (playerChose.equals(AI.AIGuess())) {
       pointsEarnable = 1;
-      if ((counter % 3) == 0 & (powerColour.equals(AI.AIGuess()))) {
+      if (counter % 3 == 0 & (powerColour.equals(AI.AIGuess()))) {
         pointsEarnable = 3;
       }
       MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, pointsEarnable);
