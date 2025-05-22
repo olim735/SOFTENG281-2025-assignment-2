@@ -4,22 +4,38 @@ import nz.ac.auckland.se281.cli.MessageCli;
 import nz.ac.auckland.se281.model.Colour;
 
 public class EasyDifficulty implements AIDifficulty {
-  public Colour AIGuess;
-  public Colour AIChosen;
-  public Colour playerChoice;
+  private Colour aiGuess;
+  private Colour aiChosen;
+  private final AIStrategy strategy = new RandomStrategy();
+  private int lastPoints = 0;
 
   @Override
   public void playResponse(Colour playerChoice) {
-    AIChosen = Colour.getRandomColourForAi();
-    AIGuess = Colour.getRandomColourForAi();
-    MessageCli.PRINT_INFO_MOVE.printMessage(Game.AI_NAME, AIChosen, AIGuess);
+    strategy.strategise(this, null); // No previous player move needed for easy
+    MessageCli.PRINT_INFO_MOVE.printMessage(Game.AI_NAME, aiChosen, aiGuess);
   }
 
-  public Colour AIGuess() {
-    return AIGuess;
+  @Override
+  public void setAIGuess(Colour guess) {
+    this.aiGuess = guess;
   }
 
-  public Colour AIChosen() {
-    return AIChosen;
+  @Override
+  public void setAIChosen(Colour chosen) {
+    this.aiChosen = chosen;
+  }
+
+  @Override
+  public Colour aiGuess() {
+    return aiGuess;
+  }
+
+  @Override
+  public Colour aiChosen() {
+    return aiChosen;
+  }
+
+  public void setLastPoints(int points) {
+    this.lastPoints = points;
   }
 }

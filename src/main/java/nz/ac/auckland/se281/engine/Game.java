@@ -57,7 +57,7 @@ public class Game {
     }
     AI.playResponse(playerChose);
 
-    if (playerGuess.equals(AI.AIChosen())) {
+    if (playerGuess.equals(AI.aiChosen())) {
       pointsEarnable = 1;
       if (counter % 3 == 0 & (powerColour.equals(playerGuess))) {
         pointsEarnable = 3;
@@ -69,14 +69,16 @@ public class Game {
 
     //////////////////////
 
-    if (playerChose.equals(AI.AIGuess())) {
+    if (playerChose.equals(AI.aiGuess())) {
       pointsEarnable = 1;
-      if (counter % 3 == 0 & (powerColour.equals(AI.AIGuess()))) {
+      if (counter % 3 == 0 & (powerColour.equals(AI.aiGuess()))) {
         pointsEarnable = 3;
       }
+      AI.setLastPoints(pointsEarnable);
       MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, pointsEarnable);
     } else {
       MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, "0");
+      AI.setLastPoints(0);
     }
     counter++;
   }
