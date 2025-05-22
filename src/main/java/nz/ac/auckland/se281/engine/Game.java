@@ -17,7 +17,6 @@ public class Game {
   int pointsEarnable = 1;
   Colour powerColour = Colour.BLUE;
   boolean gameActive;
-  boolean gameStarted;
   int playerTotalPoints;
   int aiTotalPoints;
 
@@ -36,7 +35,6 @@ public class Game {
 
   public void play() {
     if (gameActive) {
-      gameStarted = true;
       MessageCli.START_ROUND.printMessage(String.valueOf(counter), String.valueOf(numRounds));
       MessageCli.ASK_HUMAN_INPUT.printMessage();
       if (counter % 3 == 0) {
@@ -93,7 +91,18 @@ public class Game {
       }
       counter++;
       if (counter == numRounds + 1) {
-        gameStarted = false;
+        MessageCli.PRINT_END_GAME.printMessage();
+        MessageCli.PRINT_PLAYER_POINTS.printMessage(name, playerTotalPoints);
+        MessageCli.PRINT_PLAYER_POINTS.printMessage(AI_NAME, aiTotalPoints);
+        if (playerTotalPoints > aiTotalPoints) {
+          MessageCli.PRINT_WINNER_GAME.printMessage(name);
+        } else if (aiTotalPoints > playerTotalPoints) {
+          MessageCli.PRINT_WINNER_GAME.printMessage(AI_NAME);
+
+        } else {
+          MessageCli.PRINT_TIE_GAME.printMessage();
+        }
+        gameActive = false;
       }
 
     } else {
