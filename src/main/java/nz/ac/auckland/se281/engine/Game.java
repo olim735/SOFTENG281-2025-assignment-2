@@ -16,6 +16,10 @@ public class Game {
   public Colour playerChose, playerGuess;
   int pointsEarnable = 1;
   Colour powerColour = Colour.BLUE;
+  boolean gameActive;
+  boolean gameStarted;
+  int playerTotalPoints;
+  int aiTotalPoints;
 
   public Game() {}
 
@@ -25,63 +29,84 @@ public class Game {
     name = options[0];
     MessageCli.WELCOME_PLAYER.printMessage(name);
     counter = 1;
+    gameActive = true;
+    playerTotalPoints = 0;
+    aiTotalPoints = 0;
   }
 
   public void play() {
-    MessageCli.START_ROUND.printMessage(String.valueOf(counter), String.valueOf(numRounds));
-    MessageCli.ASK_HUMAN_INPUT.printMessage();
-    if (counter % 3 == 0) {
-      powerColour = Colour.getRandomColourForPowerColour();
-      MessageCli.PRINT_POWER_COLOUR.printMessage(powerColour.toString());
-    }
-    while (true) {
-      colourArray = new String[0];
-      String input = Utils.scanner.nextLine().trim();
-      colourArray = input.split("\\s+");
+    if (gameActive) {
+      gameStarted = true;
+      MessageCli.START_ROUND.printMessage(String.valueOf(counter), String.valueOf(numRounds));
+      MessageCli.ASK_HUMAN_INPUT.printMessage();
+      if (counter % 3 == 0) {
+        powerColour = Colour.getRandomColourForPowerColour();
+        MessageCli.PRINT_POWER_COLOUR.printMessage(powerColour.toString());
+      }
+      while (true) {
+        colourArray = new String[0];
+        String input = Utils.scanner.nextLine().trim();
+        colourArray = input.split("\\s+");
 
-      if (colourArray.length != 2) {
-        MessageCli.INVALID_HUMAN_INPUT.printMessage();
-        continue;
+        if (colourArray.length != 2) {
+          MessageCli.INVALID_HUMAN_INPUT.printMessage();
+          continue;
+        }
+
+        playerChose = Colour.fromInput(colourArray[0]);
+        playerGuess = Colour.fromInput(colourArray[1]);
+
+        if (playerChose == null || playerGuess == null) {
+          MessageCli.INVALID_HUMAN_INPUT.printMessage();
+          continue;
+        }
+
+        MessageCli.PRINT_INFO_MOVE.printMessage(name, playerChose, playerGuess);
+        break;
+      }
+      AI.playResponse(playerChose);
+
+      if (playerGuess.equals(AI.aiChosen())) {
+        pointsEarnable = 1;
+        if (counter % 3 == 0 & (powerColour.equals(playerGuess))) {
+          pointsEarnable = 3;
+        }
+        MessageCli.PRINT_OUTCOME_ROUND.printMessage(name, pointsEarnable);
+        playerTotalPoints = playerTotalPoints + pointsEarnable;
+      } else {
+        MessageCli.PRINT_OUTCOME_ROUND.printMessage(name, "0");
       }
 
-      playerChose = Colour.fromInput(colourArray[0]);
-      playerGuess = Colour.fromInput(colourArray[1]);
+      //////////////////////
 
-      if (playerChose == null || playerGuess == null) {
-        MessageCli.INVALID_HUMAN_INPUT.printMessage();
-        continue;
+      if (playerChose.equals(AI.aiGuess())) {
+        pointsEarnable = 1;
+        if (counter % 3 == 0 & (powerColour.equals(AI.aiGuess()))) {
+          pointsEarnable = 3;
+        }
+        AI.setLastPoints(pointsEarnable);
+        MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, pointsEarnable);
+        aiTotalPoints = aiTotalPoints + pointsEarnable;
+      } else {
+        MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, "0");
+        AI.setLastPoints(0);
+      }
+      counter++;
+      if (counter == numRounds + 1) {
+        gameStarted = false;
       }
 
-      MessageCli.PRINT_INFO_MOVE.printMessage(name, playerChose, playerGuess);
-      break;
-    }
-    AI.playResponse(playerChose);
-
-    if (playerGuess.equals(AI.aiChosen())) {
-      pointsEarnable = 1;
-      if (counter % 3 == 0 & (powerColour.equals(playerGuess))) {
-        pointsEarnable = 3;
-      }
-      MessageCli.PRINT_OUTCOME_ROUND.printMessage(name, pointsEarnable);
     } else {
-      MessageCli.PRINT_OUTCOME_ROUND.printMessage(name, "0");
+      MessageCli.GAME_NOT_STARTED.printMessage();
     }
-
-    //////////////////////
-
-    if (playerChose.equals(AI.aiGuess())) {
-      pointsEarnable = 1;
-      if (counter % 3 == 0 & (powerColour.equals(AI.aiGuess()))) {
-        pointsEarnable = 3;
-      }
-      AI.setLastPoints(pointsEarnable);
-      MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, pointsEarnable);
-    } else {
-      MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, "0");
-      AI.setLastPoints(0);
-    }
-    counter++;
   }
 
-  public void showStats() {}
+  public void showStats() {
+    if (gameActive) {
+      MessageCli.PRINT_PLAYER_POINTS.printMessage(name, playerTotalPoints);
+      MessageCli.PRINT_PLAYER_POINTS.printMessage(AI_NAME, aiTotalPoints);
+    } else {
+      MessageCli.GAME_NOT_STARTED.printMessage();
+    }
+  }
 }
