@@ -23,7 +23,8 @@ public class Game {
   public Game() {}
 
   public void newGame(Difficulty difficulty, int numRounds, String[] options) {
-    AI = ChooseDifficulty.createAI(difficulty); // This
+    // Defining variables
+    AI = ChooseDifficulty.createAI(difficulty);
     this.numRounds = numRounds;
     name = options[0];
     MessageCli.WELCOME_PLAYER.printMessage(name);
@@ -34,18 +35,21 @@ public class Game {
   }
 
   public void play() {
+    // Check if a game is active
     if (gameActive) {
       MessageCli.START_ROUND.printMessage(String.valueOf(counter), String.valueOf(numRounds));
       MessageCli.ASK_HUMAN_INPUT.printMessage();
+      // Check round number for power round
       if (counter % 3 == 0) {
         powerColour = Colour.getRandomColourForPowerColour();
         MessageCli.PRINT_POWER_COLOUR.printMessage(powerColour.toString());
       }
+      // Until valid answer is given
       while (true) {
         colourArray = new String[0];
         String input = Utils.scanner.nextLine().trim();
         colourArray = input.split("\\s+");
-
+        // Split answer into array and check if answer is long enough
         if (colourArray.length != 2) {
           MessageCli.INVALID_HUMAN_INPUT.printMessage();
           continue;
@@ -53,6 +57,7 @@ public class Game {
 
         playerChose = Colour.fromInput(colourArray[0]);
         playerGuess = Colour.fromInput(colourArray[1]);
+        // Check if answer is valid
 
         if (playerChose == null || playerGuess == null) {
           MessageCli.INVALID_HUMAN_INPUT.printMessage();
@@ -63,7 +68,7 @@ public class Game {
         break;
       }
       AI.playResponse(playerChose);
-
+      // Check for AI bs player response
       if (playerGuess.equals(AI.aiChosen())) {
         pointsEarnable = 1;
         if (counter % 3 == 0 & (powerColour.equals(playerGuess))) {
@@ -90,6 +95,7 @@ public class Game {
         AI.setLastPoints(0);
       }
       counter++;
+      // end game messages
       if (counter == numRounds + 1) {
         MessageCli.PRINT_END_GAME.printMessage();
         MessageCli.PRINT_PLAYER_POINTS.printMessage(name, playerTotalPoints);
@@ -106,6 +112,7 @@ public class Game {
       }
 
     } else {
+      // if game is not active
       MessageCli.GAME_NOT_STARTED.printMessage();
     }
   }
