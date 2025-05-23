@@ -7,7 +7,7 @@ public class RandomStrategy implements AIStrategy {
   public void strategise(AIDifficulty context, Object playerPrevChoice) {
     Colour aiChosen = Colour.getRandomColourForAi();
     Colour aiGuess = Colour.getRandomColourForAi();
-    context.setAIChosen(aiChosen);
-    context.setAIGuess(aiGuess);
+    context.setAiChosen(aiChosen);
+    context.setAiGuess(aiGuess);
   }
 }

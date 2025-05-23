@@ -8,7 +8,7 @@ public class AvoidLastStrategy implements AIStrategy {
     Colour prevColour = (Colour) data;
     Colour aiChosen = Colour.getRandomColourForAi();
     Colour aiGuess = Colour.getRandomColourExcluding(prevColour);
-    context.setAIChosen(aiChosen);
-    context.setAIGuess(aiGuess);
+    context.setAiChosen(aiChosen);
+    context.setAiGuess(aiGuess);
   }
 }

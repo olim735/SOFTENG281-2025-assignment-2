@@ -25,7 +25,7 @@ public class LeastUsedStrategy implements AIStrategy {
     Colour aiGuess = Colour.values()[minIndex];
     Colour aiChosen = Colour.getRandomColourForAi();
 
-    context.setAIChosen(aiChosen);
-    context.setAIGuess(aiGuess);
+    context.setAiChosen(aiChosen);
+    context.setAiGuess(aiGuess);
   }
 }

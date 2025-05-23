@@ -4,31 +4,36 @@ import nz.ac.auckland.se281.cli.MessageCli;
 import nz.ac.auckland.se281.model.Colour;
 
 public class MediumDifficulty implements AIDifficulty {
-  private Colour aiGuess, aiChosen, playerPrev;
+  private Colour aiGuess;
+  private Colour aiChosen;
+  private Colour playerPrev;
   private int roundNumber = 1;
   private AIStrategy strategy;
-  private int lastPoints = 0;
 
   @Override
   public void playResponse(Colour playerChoice) {
+    // set strategy based on round number
     if (roundNumber == 1) {
       strategy = new RandomStrategy();
     } else {
       strategy = new AvoidLastStrategy();
     }
+    // use current strategy
     strategy.strategise(this, playerPrev);
     MessageCli.PRINT_INFO_MOVE.printMessage(Game.AI_NAME, aiChosen, aiGuess);
+    // print outcome
     playerPrev = playerChoice;
     roundNumber++;
+    // increment round number
   }
 
   @Override
-  public void setAIGuess(Colour guess) {
+  public void setAiGuess(Colour guess) {
     aiGuess = guess;
   }
 
   @Override
-  public void setAIChosen(Colour chosen) {
+  public void setAiChosen(Colour chosen) {
     aiChosen = chosen;
   }
 
@@ -42,7 +47,6 @@ public class MediumDifficulty implements AIDifficulty {
     return aiChosen;
   }
 
-  public void setLastPoints(int points) {
-    this.lastPoints = points;
-  }
+  @Override
+  public void setLastPoints(int points) {}
 }

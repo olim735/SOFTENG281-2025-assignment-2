@@ -6,25 +6,23 @@ import nz.ac.auckland.se281.cli.Utils;
 import nz.ac.auckland.se281.model.Colour;
 
 public class Game {
-  int numRounds;
-  Difficulty difficulty;
-  String name;
-  int counter;
-  String[] colourArray;
   public static String AI_NAME = "HAL-9000";
   private AIDifficulty AI;
-  public Colour playerChose, playerGuess;
-  int pointsEarnable = 1;
-  Colour powerColour = Colour.BLUE;
-  boolean gameActive;
-  int playerTotalPoints;
-  int aiTotalPoints;
-
-  public Game() {}
+  public Colour playerChose;
+  public Colour playerGuess;
+  private int pointsEarnable = 1;
+  private Colour powerColour = Colour.BLUE;
+  private boolean gameActive;
+  private int playerTotalPoints;
+  private int aiTotalPoints;
+  private int numRounds;
+  private String name;
+  private int counter;
+  private String[] colourArray;
 
   public void newGame(Difficulty difficulty, int numRounds, String[] options) {
     // Defining variables
-    AI = ChooseDifficulty.createAI(difficulty);
+    AI = ChooseDifficulty.createAi(difficulty);
     this.numRounds = numRounds;
     name = options[0];
     MessageCli.WELCOME_PLAYER.printMessage(name);

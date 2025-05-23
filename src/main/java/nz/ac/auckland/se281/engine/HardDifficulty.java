@@ -58,18 +58,18 @@ public class HardDifficulty implements AIDifficulty {
     roundNumber++;
   }
 
-  // Call this after each round, before the next round's playResponse
+  @Override
   public void setLastPoints(int points) {
     this.lastPoints = points;
   }
 
   @Override
-  public void setAIGuess(Colour guess) {
+  public void setAiGuess(Colour guess) {
     this.aiGuess = guess;
   }
 
   @Override
-  public void setAIChosen(Colour chosen) {
+  public void setAiChosen(Colour chosen) {
     this.aiChosen = chosen;
   }
 

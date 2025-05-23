@@ -7,7 +7,6 @@ public class EasyDifficulty implements AIDifficulty {
   private Colour aiGuess;
   private Colour aiChosen;
   private final AIStrategy strategy = new RandomStrategy();
-  private int lastPoints = 0;
 
   @Override
   public void playResponse(Colour playerChoice) {
@@ -16,12 +15,12 @@ public class EasyDifficulty implements AIDifficulty {
   }
 
   @Override
-  public void setAIGuess(Colour guess) {
+  public void setAiGuess(Colour guess) {
     this.aiGuess = guess;
   }
 
   @Override
-  public void setAIChosen(Colour chosen) {
+  public void setAiChosen(Colour chosen) {
     this.aiChosen = chosen;
   }
 
@@ -35,7 +34,6 @@ public class EasyDifficulty implements AIDifficulty {
     return aiChosen;
   }
 
-  public void setLastPoints(int points) {
-    this.lastPoints = points;
-  }
+  @Override
+  public void setLastPoints(int points) {}
 }

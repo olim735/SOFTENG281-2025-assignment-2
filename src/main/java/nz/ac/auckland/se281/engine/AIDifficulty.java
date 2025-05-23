@@ -5,9 +5,9 @@ import nz.ac.auckland.se281.model.Colour;
 public interface AIDifficulty {
   void playResponse(Colour playerChoice);
 
-  void setAIGuess(Colour guess);
+  void setAiGuess(Colour guess);
 
-  void setAIChosen(Colour chosen);
+  void setAiChosen(Colour chosen);
 
   Colour aiGuess();
 
